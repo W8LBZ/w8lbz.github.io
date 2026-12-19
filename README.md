@@ -13,7 +13,6 @@ Built with [Astro](https://astro.build). Every push to `main` builds the site an
 - **Repeaters, nets, meeting times and social links** are in `src/data/club.ts`; the home, Repeaters and Events pages read them from there.
 - **Photos** go in `src/assets/photos/`; they're resized and converted automatically.
 - **Colors** in `src/styles/site.css` use the same variable names and values as the minutes app's theme
-  (minutes.w8lbz.org `/brand/theme.css`). Change both together. The favicon is built from these
-  colors too (`src/pages/favicon.svg.ts`), with a lighter version for dark browser tabs.
+  (minutes.w8lbz.org `/brand/theme.css`). Change both together.
 
 To preview on your own computer: `npm install`, then `npm run dev`, and open http://localhost:4321.
