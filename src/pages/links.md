@@ -2,8 +2,15 @@
 layout: ../layouts/Page.astro
 title: Links
 eyebrow: Resources
-lede: Band conditions, tools and references our members use.
+lede: Projects by our members, plus band conditions, tools and references our members use.
 ---
+
+## Made by members
+
+- [Amratek Products](https://www.amratekproducts.com/)
+- [Jim's Cool Stuff](https://www.youtube.com/c/Jimscoolstuff) on YouTube
+- [Club Minutes](https://github.com/KO4CGQ/minutes): free, open-source meeting minutes, attendance, roster, dues and calendar for small clubs
+- [UV Studio+](https://ko4cgq.github.io/uvstudio-plus/): a browser-based memory editor for Quansheng UV-K5 / UV-K1 radios
 
 ## Band conditions right now
 
@@ -49,7 +56,6 @@ lede: Band conditions, tools and references our members use.
 - [HamStudy](https://hamstudy.org/): license exam practice
 - [ARRL Ohio Section](https://arrl-ohio.org/)
 - [eHam](https://www.eham.net/)
-- [Jim's Cool Stuff](https://www.youtube.com/c/Jimscoolstuff) on YouTube
 
 ## Tools
 
