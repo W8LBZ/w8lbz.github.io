@@ -17,11 +17,18 @@ const nav = [
   { href: '/links/', label: 'Links' },
 ];
 const here = Astro.url.pathname;
+const themes = [
+  { id: 'auto', label: 'Auto: follow this device' },
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+];
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <script is:inline>/* theme before first paint: "light", "dark", or follow the device (same as the minutes app) */
+  try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
@@ -46,6 +53,9 @@ const here = Astro.url.pathname;
       <ul class="nav">
         {nav.map((n) => <li><a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
         <li><a class="members" href={club.membersUrl}>Members</a></li>
+        <li class="themes-item"><div class="themes" role="group" aria-label="Color theme">
+          {themes.map((t) => <button type="button" data-theme-pick={t.id} aria-pressed="false" title={t.label} aria-label={t.label}><Icon name={t.id === 'auto' ? 'auto' : t.id === 'light' ? 'sun' : 'moon'} /></button>)}
+        </div></li>
       </ul>
     </div>
   </header>
@@ -81,5 +91,19 @@ const here = Astro.url.pathname;
       <p class="fine">© {new Date().getFullYear()} {club.name}, a 501(c)(3) nonprofit. Founded {club.founded}.</p>
     </div>
   </footer>
+  <script is:inline>
+    // theme switch, remembered in this browser
+    (function () {
+      var root = document.documentElement, btns = document.querySelectorAll('[data-theme-pick]');
+      function mark() { var t = root.dataset.theme || 'auto'; btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themePick === t)); }); }
+      btns.forEach(function (b) { b.addEventListener('click', function () {
+        var t = b.dataset.themePick;
+        try { t === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', t); } catch (e) {}
+        if (t === 'auto') delete root.dataset.theme; else root.dataset.theme = t;
+        mark();
+      }); });
+      mark();
+    })();
+  </script>
 </body>
 </html>

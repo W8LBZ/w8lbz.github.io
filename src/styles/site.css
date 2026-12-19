@@ -1,5 +1,6 @@
 /* Colours use the minutes app's variable names (minutes.w8lbz.org/static/style.css), with the club's
-   green override from its /brand/theme.css. To re-theme, change both apps together. */
+   green override from its /brand/theme.css. To re-theme, change both apps together. Like the app, the
+   visitor's pick is data-theme="light"/"dark" on <html>, saved as localStorage "theme"; none means auto. */
 :root {
   color-scheme: light;
   --bg: #f5f6f0; --surface: #ffffff; --surface-2: #f3f5ee; --surface-3: #e9eee0;
@@ -14,8 +15,21 @@
   --radius: .8rem; --radius-sm: .55rem;
   --wide: 72rem; --prose: 44rem;
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111410; --surface: #1a1e17; --surface-2: #20251d; --surface-3: #2a3125;
+  --border: #2e3529; --border-strong: #414a39; --text: #e5eadc; --muted: #a2ab96; --faint: #7d8673;
+  --accent: #9cc469; --accent-strong: #b5d98a; --accent-soft: #263219; --accent-text: #b5d98a;
+  --btn-bg: #9cc469; --btn-text: #12160d; --btn-hover: #b2d688;
+  --nav-bg: #161b12; --nav-text: #e2ead6; --nav-hover: rgba(255, 255, 255, .08); --nav-on: rgba(255, 255, 255, .14);
+  --warn-soft: #3a3116; --warn-text: #f2d68c; --warn-edge: #b38a1c;
+  --focus: rgba(156, 196, 105, .3);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .25);
+  --shadow-pop: 0 10px 30px rgba(0, 0, 0, .55);
+}
+/* No choice saved ("auto"): follow the device. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
     --bg: #111410; --surface: #1a1e17; --surface-2: #20251d; --surface-3: #2a3125;
     --border: #2e3529; --border-strong: #414a39; --text: #e5eadc; --muted: #a2ab96; --faint: #7d8673;
@@ -67,14 +81,14 @@ img { max-width: 100%; height: auto; display: block; }
 .site-head .wrap { display: flex; align-items: center; gap: 1rem; min-height: 4.2rem; }
 .brand { display: flex; align-items: center; gap: .7rem; color: inherit; text-decoration: none; margin-right: auto; }
 .brand b { font-size: 1.15rem; letter-spacing: .02em; display: block; line-height: 1.1; }
-.brand small { opacity: .75; font-size: .8rem; display: block; }
+.brand small { opacity: .75; font-size: .8rem; display: block; white-space: nowrap; }
 .nav { display: flex; align-items: center; gap: .15rem; list-style: none; margin: 0; padding: 0; }
-.nav a { color: inherit; text-decoration: none; padding: .45rem .7rem; border-radius: .5rem; font-weight: 550; font-size: .95rem; }
+.nav a { white-space: nowrap; color: inherit; text-decoration: none; padding: .45rem .6rem; border-radius: .5rem; font-weight: 550; font-size: .95rem; }
 .nav a:hover { background: var(--nav-hover); color: inherit; }
 .nav a[aria-current="page"] { background: var(--nav-on); }
 .nav .members { margin-left: .5rem; border: 1.5px solid currentColor; border-radius: 999px; }
 .menu { display: none; }
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .site-head .wrap { flex-wrap: wrap; }
   .menu { display: block; margin-left: auto; }
   .menu summary { list-style: none; cursor: pointer; padding: .5rem .8rem; border: 1.5px solid currentColor; border-radius: 999px; font-weight: 600; }
@@ -175,3 +189,11 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop); }
 .social svg { width: 1.2rem; height: 1.2rem; }
 .fine { grid-column: 1 / -1; border-top: 1px solid var(--nav-hover); padding-top: 1.2rem; opacity: .7; font-size: .85rem; }
 @media (max-width: 480px) { .brand small { display: none; } }
+
+/* theme switch: Auto / Light / Dark, in the header */
+.themes { display: inline-flex; border: 1.5px solid var(--nav-hover); border-radius: 999px; padding: 2px; margin-left: .4rem; }
+.themes button { background: none; border: 0; color: inherit; cursor: pointer; width: 2rem; height: 1.8rem; border-radius: 999px; display: grid; place-items: center; opacity: .7; }
+.themes button:hover { opacity: 1; background: var(--nav-hover); }
+.themes button[aria-pressed="true"] { background: var(--nav-on); opacity: 1; }
+.themes svg { width: 1.05rem; height: 1.05rem; }
+@media (max-width: 1180px) { .nav .themes-item { align-self: center; margin-top: .6rem; } }

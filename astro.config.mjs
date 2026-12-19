@@ -2,6 +2,8 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://w8lbz.github.io',
+  // Astro's toolbar shows only under `npm run dev`; off so the preview looks like the real site.
+  devToolbar: { enabled: false },
   // The old w8lbz.org page addresses, for when the domain moves here.
   redirects: {
     '/about-w8lbz': '/about/',
