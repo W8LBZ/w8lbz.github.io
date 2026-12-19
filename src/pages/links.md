@@ -7,7 +7,7 @@ lede: Band conditions, tools and references our members use.
 
 ## Band conditions right now
 
-<a href="https://www.hamqsl.com/solar.html"><img src="https://www.hamqsl.com/solar101vhf.php" alt="Current solar and band conditions from HamQSL (N0NBH)" width="460" loading="lazy"></a>
+<a href="https://www.hamqsl.com/solar.html"><img class="widget" src="https://www.hamqsl.com/solar101vhf.php" alt="Current solar and band conditions from HamQSL (N0NBH)" width="460" loading="lazy"></a>
 
 ## Propagation and space weather
 
