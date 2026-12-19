@@ -1,38 +1,15 @@
 ---
-// The club seal, redrawn from the old site's 267px PNG. Inline so it takes the theme's colours:
-// lines in currentColor, the ring and banner filled with --seal-fill (the page surface by default).
+// The club seal, traced from the club's original logo (public/seal.svg). It's drawn as a CSS mask so the
+// lines take currentColor and the disc behind them --seal-fill, in any theme; one cached file serves every use.
 interface Props { size?: number; class?: string }
 const { size = 64, class: cls } = Astro.props;
-const id = `seal${Math.random().toString(36).slice(2, 7)}`;
-// Lattice tower: legs from the top (130,74) out to the base, a rung and an X between each pair of levels.
-const levels = [74, 96, 120, 146, 174, 206].map((y) => ({ y, h: 3 + ((y - 74) / 132) * 20 }));
 ---
-<svg class={cls} width={size} height={size} viewBox="0 0 260 260" role="img" aria-label="Sandusky Radio Experimental League, W8LBZ">
-  <defs>
-    <path id={`${id}t`} d="M 34,130 A 96 96 0 0 1 226,130" />
-    <path id={`${id}b`} d="M 16,130 A 114 114 0 0 0 244,130" />
-  </defs>
-  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="130" cy="130" r="126" stroke-width="4" style="fill: var(--seal-fill, var(--surface, #fff))" />
-    <circle cx="130" cy="130" r="84" stroke-width="3.5" />
-    <!-- mast and its signal -->
-    <path d="M130 74 V54 M124 61 H136" stroke-width="3" />
-    <path d="M118 62 l-5 -4 l4 -2 l-5 -4 M142 62 l5 -4 l-4 -2 l5 -4 M110 70 h-8 M150 70 h8" stroke-width="2.4" />
-    <!-- tower -->
-    <g stroke-width="2.4">
-      <path d={`M${130 - levels[0].h} ${levels[0].y} L${130 - levels.at(-1)!.h} ${levels.at(-1)!.y} M${130 + levels[0].h} ${levels[0].y} L${130 + levels.at(-1)!.h} ${levels.at(-1)!.y}`} />
-      {levels.slice(1).map((l, i) => {
-        const p = levels[i];
-        return <path d={`M${130 - l.h} ${l.y} H${130 + l.h} M${130 - p.h} ${p.y} L${130 + l.h} ${l.y} M${130 + p.h} ${p.y} L${130 - l.h} ${l.y}`} />;
-      })}
-    </g>
-    <!-- banner: tails folded behind, then the face -->
-    <path d="M58 118 L34 116 L44 131 L36 146 L62 146 Z M202 118 L226 116 L216 131 L224 146 L198 146 Z" stroke-width="3" style="fill: var(--seal-fill, var(--surface, #fff))" />
-    <path d="M56 110 Q93 100 130 110 Q167 120 204 110 L204 146 Q167 156 130 146 Q93 136 56 146 Z" stroke-width="3.5" style="fill: var(--seal-fill, var(--surface, #fff))" />
-  </g>
-  <g fill="currentColor" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" text-anchor="middle">
-    <text font-size="30" x="130" y="139" letter-spacing="1" transform="rotate(-2 130 128)">W8LBZ</text>
-    <text font-size="19" letter-spacing="1.5"><textPath href={`#${id}t`} startOffset="50%">SANDUSKY RADIO</textPath></text>
-    <text font-size="17" letter-spacing="1"><textPath href={`#${id}b`} startOffset="50%">EXPERIMENTAL LEAGUE</textPath></text>
-  </g>
-</svg>
+<span class:list={['seal-mark', cls]} style={`width:${size}px;height:${Math.round((size * 1032) / 1068)}px`}
+  role="img" aria-label="Sandusky Radio Experimental League, W8LBZ"></span>
+
+<style>
+  .seal-mark { display: inline-block; flex: none; position: relative; border-radius: 50%;
+    background: var(--seal-fill, var(--surface, #fff)); }
+  .seal-mark::after { content: ""; position: absolute; inset: 0; background: currentColor;
+    -webkit-mask: url(/seal.svg) center / contain no-repeat; mask: url(/seal.svg) center / contain no-repeat; }
+</style>

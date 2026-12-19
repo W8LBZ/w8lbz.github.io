@@ -94,7 +94,7 @@ img { max-width: 100%; height: auto; display: block; }
 .hero p.lede { font-size: 1.2rem; max-width: 34rem; opacity: .92; }
 .hero .actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.8rem; }
 .hero .btn { --btn-bg: #9cc469; --btn-text: #12160d; --btn-hover: #b2d688; }
-.hero .seal { color: #fff; --seal-fill: #1d2812; filter: drop-shadow(0 8px 30px rgba(0, 0, 0, .4)); }
+.hero .seal { color: #111; --seal-fill: #fff; filter: drop-shadow(0 8px 30px rgba(0, 0, 0, .4)); }
 @media (max-width: 760px) { .hero .wrap { grid-template-columns: 1fr; } .hero .seal { display: none; } }
 
 /* ---------- bands and cards ---------- */
