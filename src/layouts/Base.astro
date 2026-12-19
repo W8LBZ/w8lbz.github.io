@@ -49,7 +49,7 @@ const themes = [
         <Seal size={44} />
         <span><b>{club.call}</b><small>{club.name}</small></span>
       </a>
-      <details class="menu"><summary>Menu</summary></details>
+      <details class="menu"><summary aria-label="Menu"><span class="open"><Icon name="menu" /></span><span class="close"><Icon name="close" /></span></summary></details>
       <ul class="nav">
         {nav.map((n) => <li><a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
         <li><a class="members" href={club.membersUrl}>Members</a></li>

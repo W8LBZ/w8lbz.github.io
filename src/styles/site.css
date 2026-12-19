@@ -89,13 +89,20 @@ img { max-width: 100%; height: auto; display: block; }
 .nav .members { margin-left: .5rem; border: 1.5px solid currentColor; border-radius: 999px; }
 .menu { display: none; }
 @media (max-width: 1180px) {
-  .site-head .wrap { flex-wrap: wrap; }
+  .site-head .wrap { flex-wrap: wrap; padding-block: .7rem; }
   .menu { display: block; margin-left: auto; }
-  .menu summary { list-style: none; cursor: pointer; padding: .5rem .8rem; border: 1.5px solid currentColor; border-radius: 999px; font-weight: 600; }
+  .menu summary { list-style: none; cursor: pointer; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border-radius: .7rem; }
+  .menu summary:hover { background: var(--nav-hover); }
   .menu summary::-webkit-details-marker { display: none; }
+  .menu summary span { display: grid; }
+  .menu summary svg { display: block; width: 1.7rem; height: 1.7rem; }
+  .menu .close, .menu[open] .open { display: none; }
+  .menu[open] .close { display: grid; }
   .menu[open] + .nav { display: flex; }
-  .nav { display: none; flex-direction: column; align-items: stretch; width: 100%; padding: .3rem 0 1rem; }
-  .nav .members { margin: .4rem 0 0; text-align: center; }
+  .nav { display: none; flex-direction: column; align-items: stretch; width: 100%; gap: .25rem;
+    margin-top: .8rem; padding: 1rem 0 .6rem; border-top: 1px solid var(--nav-hover); }
+  .nav a { display: block; padding: .8rem 1rem; font-size: 1.08rem; }
+  .nav .members { margin: 1rem 0 0; text-align: center; }
 }
 
 /* ---------- home: hero ---------- */
@@ -195,4 +202,9 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop); }
 .themes button:hover { opacity: 1; background: var(--nav-hover); }
 .themes button[aria-pressed="true"] { background: var(--nav-on); opacity: 1; }
 .themes svg { width: 1.05rem; height: 1.05rem; }
-@media (max-width: 1180px) { .nav .themes-item { align-self: center; margin-top: .6rem; } }
+@media (max-width: 1180px) {
+  .nav .themes-item { align-self: center; margin-top: 1.2rem; }
+  .themes { margin-left: 0; }
+  .themes button { width: 3rem; height: 2.6rem; }
+  .themes svg { width: 1.25rem; height: 1.25rem; }
+}
