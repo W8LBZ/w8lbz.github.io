@@ -159,6 +159,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-pop); }
 .prose { max-width: var(--prose); padding-top: 1rem; padding-bottom: 4rem; }
 .prose.wide { max-width: var(--wide); }
 .prose img { border-radius: var(--radius); box-shadow: var(--shadow); margin: 1.5rem 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.prose img.widget { width: auto; max-width: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 4px; }  /* live banners keep their own shape */
 .prose ul { padding-left: 1.2rem; }
 .prose li { margin: .25rem 0; }
 .prose table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
