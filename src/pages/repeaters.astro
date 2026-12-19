@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { repeaters, weekly } from '../data/club';
+import rack from '../assets/photos/repeater-rack.jpg';
+const nets = weekly.filter((w) => w.title.toLowerCase().includes('net'));
+---
+<Base title="Repeaters & Nets" description="W8LBZ repeaters on 2 m (146.655), 70 cm (444.375) and 6 m (53.350), and the club's weekly nets.">
+  <header class="page-head"><div class="wrap">
+    <p class="eyebrow">On the air</p>
+    <h1>Repeaters & Nets</h1>
+    <p>Three repeaters cover Sandusky and beyond. All are open to any licensed amateur, any time.</p>
+  </div></header>
+
+  <div class="wrap prose wide">
+    <div class="table-scroll">
+      <table class="rpt">
+        <thead><tr><th>Band</th><th>Output</th><th>Input</th><th>Offset</th><th>Tone (CTCSS)</th><th>Site</th></tr></thead>
+        <tbody>
+          {repeaters.map((r) => (
+            <tr>
+              <td><a href={`#${r.id}`}>{r.band}</a></td>
+              <td class="out mono">{r.output}</td>
+              <td class="mono">{r.input}</td>
+              <td class="mono">{r.offset}</td>
+              <td class="mono">{r.tone} Hz</td>
+              <td>{r.site}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Weekly nets</h2>
+    <div class="grid">
+      {nets.map((n) => (
+        <div class="card">
+          <p class="eyebrow">{n.day} · {n.when}</p>
+          <h3>{n.title}</h3>
+          <p class="mono">{n.where}</p>
+          <p class="muted">{n.note}</p>
+        </div>
+      ))}
+    </div>
+    <p>The Wednesday net is part of the KA8VDW wide-area linked system. More about it: <a href="https://theyug.net/infoandtraffic.html">the North Central Ohio Information and Traffic Net</a>.</p>
+
+    <div class="split" style="margin-top:3rem; align-items:start">
+      <div>
+        <h2 id="two-meter" style="margin-top:0">2 m: 146.655 MHz</h2>
+        <p>Built and put on the air by club members in 1976, and on the air ever since. The first version used
+          a commercial tube-type receiver and transmitter with a controller the members designed. In the late
+          1980s it went solid-state (a 30 W Spectrum Communications pair and an S-Com 7K controller), and since
+          2005 it has been a commercial Tait Series I 25 W repeater. It still runs the original S-Com 7K and
+          the 1976 Phelps Dodge duplexer, into a four-bay Sinclair antenna at about 75 feet on 7/8″ hardline,
+          with battery backup for emergencies.</p>
+
+        <h2 id="seventy-cm">70 cm: 444.375 MHz</h2>
+        <p>First on the air at the club in 1990, then moved that year to the water tower at Columbus Avenue
+          and Strub Road. It began as a 40 W Motorola Mocom 70 with an S-Com 5K controller and was upgraded in
+          the early 2000s to a 75 W Motorola Micor Compu Station. Today it's at the Erie County EMA office on
+          Columbus Avenue, next to the fairgrounds.</p>
+
+        <h2 id="six-meter">6 m: 53.350 MHz</h2>
+        <p>Built by members in 1998 and located at the clubhouse: a 100 W continuous-duty Motorola Micor
+          Compu Station with an RC100 controller, through a Decibel Products DB-4032 duplexer modified for
+          6 meters, to a Diamond antenna at 85 feet on ½″ hardline.</p>
+      </div>
+      <Image src={rack} alt="The 6-meter repeater cabinet and its rack at the clubhouse" widths={[500, 900]} sizes="(max-width: 860px) 100vw, 40vw" />
+    </div>
+  </div>
+</Base>
