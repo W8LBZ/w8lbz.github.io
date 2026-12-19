@@ -2,7 +2,7 @@
 
 A preview of the new website for the Sandusky Radio Experimental League (W8LBZ). The official site is still
 https://w8lbz.org/; this one is `noindex` and shows a "preview" banner until the domain moves here
-(`pilot` in `src/data/club.ts`). Plan and open questions: jflattery/project-notes#421.
+(`pilot` in `src/data/club.ts`).
 
 Built with [Astro](https://astro.build). Every push to `main` builds the site and deploys it to GitHub Pages
 (`.github/workflows/deploy.yml`).
