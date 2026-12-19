@@ -16,9 +16,3 @@ Built with [Astro](https://astro.build). Every push to `main` builds the site an
   (minutes.w8lbz.org `/brand/theme.css`). Change both together.
 
 To preview on your own computer: `npm install`, then `npm run dev`, and open http://localhost:4321.
-
-## Old addresses
-
-- `/uvstudio/...` forwards to UV Studio+ at https://ko4cgq.github.io/uvstudio-plus/ (`public/uvstudio/`, and the script
-  in `src/pages/404.astro`). `public/uvstudio/sw.js` removes the old offline copy from browsers that installed the app.
-- The old w8lbz.org page addresses (`/about-w8lbz` and so on) redirect to the new pages (`astro.config.mjs`).
