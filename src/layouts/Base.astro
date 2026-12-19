@@ -1,0 +1,109 @@
+---
+import '../styles/site.css';
+import Seal from '../components/Seal.astro';
+import Icon from '../components/Icon.astro';
+import { club, social } from '../data/club';
+
+interface Props { title?: string; description?: string }
+const { title, description = `The ${club.name} (${club.call}), Sandusky, Ohio's amateur radio club since ${club.founded}: weekly meetings, repeaters, nets, license classes and exams.` } = Astro.props;
+const fullTitle = title ? `${title} · ${club.call}` : `${club.call} · ${club.name}`;
+
+const nav = [
+  { href: '/about/', label: 'About' },
+  { href: '/repeaters/', label: 'Repeaters & Nets' },
+  { href: '/licensing/', label: 'Get Licensed' },
+  { href: '/join/', label: 'Join' },
+  { href: '/events/', label: 'Events' },
+  { href: '/links/', label: 'Links' },
+];
+const here = Astro.url.pathname;
+const themes = [
+  { id: 'auto', label: 'Auto: follow this device' },
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script is:inline>/* theme before first paint: "light", "dark", or follow the device (same as the minutes app) */
+  try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {club.pilot && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#2b3a19" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {club.pilot && (
+    <div class="preview">This is a preview of the club's new website. The official site is still <a href="https://w8lbz.org/">w8lbz.org</a>.</div>
+  )}
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <Seal size={44} />
+        <span><b>{club.call}</b><small>{club.name}</small></span>
+      </a>
+      <details class="menu"><summary>Menu</summary></details>
+      <ul class="nav">
+        {nav.map((n) => <li><a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+        <li><a class="members" href={club.membersUrl}>Members</a></li>
+        <li class="themes-item"><div class="themes" role="group" aria-label="Color theme">
+          {themes.map((t) => <button type="button" data-theme-pick={t.id} aria-pressed="false" title={t.label} aria-label={t.label}><Icon name={t.id === 'auto' ? 'auto' : t.id === 'light' ? 'sun' : 'moon'} /></button>)}
+        </div></li>
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <slot />
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-brand">
+        <Seal size={72} />
+        <div>
+          <p><b>{club.name}</b> · {club.call}</p>
+          <p><a href={club.mapUrl}>{club.address}</a></p>
+          <p>Meetings every Thursday, 7:30 PM. Visitors welcome.</p>
+          <div class="social">
+            {social.map((s) => <a href={s.url} aria-label={s.name} title={s.name}><Icon name={s.icon} /></a>)}
+          </div>
+        </div>
+      </div>
+      <nav aria-label="Footer">
+        <h2>The club</h2>
+        <ul>{nav.slice(0, 4).map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="More">
+        <h2>More</h2>
+        <ul>
+          <li><a href="/events/">Events</a></li>
+          <li><a href={club.calendarUrl}>Club calendar</a></li>
+          <li><a href="/links/">Links</a></li>
+          <li><a href={club.membersUrl}>Members' site</a></li>
+        </ul>
+      </nav>
+      <p class="fine">© {new Date().getFullYear()} {club.name}, a 501(c)(3) nonprofit. Founded {club.founded}.</p>
+    </div>
+  </footer>
+  <script is:inline>
+    // theme switch, remembered in this browser
+    (function () {
+      var root = document.documentElement, btns = document.querySelectorAll('[data-theme-pick]');
+      function mark() { var t = root.dataset.theme || 'auto'; btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themePick === t)); }); }
+      btns.forEach(function (b) { b.addEventListener('click', function () {
+        var t = b.dataset.themePick;
+        try { t === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', t); } catch (e) {}
+        if (t === 'auto') delete root.dataset.theme; else root.dataset.theme = t;
+        mark();
+      }); });
+      mark();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+---
+// Layout for the Markdown pages: front matter gives `title`, and optionally `lede` (the line under it) and `wide`.
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+---
+<Base title={frontmatter.title} description={frontmatter.lede}>
+  <header class="page-head"><div class="wrap">
+    <p class="eyebrow">{frontmatter.eyebrow ?? 'W8LBZ'}</p>
+    <h1>{frontmatter.title}</h1>
+    {frontmatter.lede && <p>{frontmatter.lede}</p>}
+  </div></header>
+  <div class:list={['wrap', 'prose', { wide: frontmatter.wide }]}>
+    <slot />
+  </div>
+</Base>

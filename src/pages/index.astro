@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Seal from '../components/Seal.astro';
+import Icon from '../components/Icon.astro';
+import { club, social, repeaters, weekly } from '../data/club';
+import clubhouse from '../assets/photos/clubhouse.jpg';
+import opsRoom from '../assets/photos/operations-room.jpg';
+import meetingRoom from '../assets/photos/meeting-room.jpg';
+---
+<Base>
+  <section class="hero">
+    <Image src={clubhouse} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Sandusky, Ohio · Since {club.founded}</p>
+        <h1>{club.name}</h1>
+        <p class="lede">Erie County's amateur radio club, on the air as {club.call}. We teach license classes,
+          hold exams, mentor new hams and serve the community when it counts. Come by on a Thursday night.</p>
+        <div class="actions">
+          <a class="btn" href="/about/#visit-us">Visit a meeting <Icon name="arrow" /></a>
+          <a class="btn ghost" href="/licensing/">Get your license</a>
+        </div>
+      </div>
+      <Seal class="seal" size={240} />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Every week</p>
+      <h2>On the air and at the clubhouse</h2>
+      <div class="week">
+        {weekly.map((w) => (
+          <div class="slot">
+            <div class="day">{w.day}</div>
+            <div><h3>{w.title}</h3><p>{w.when} · {w.where}</p><p>{w.note}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap grid">
+      <a class="card" href="/repeaters/">
+        <div class="icon-badge"><Icon name="tower" /></div>
+        <h3>Our repeaters</h3>
+        <ul class="freqs mono">
+          {repeaters.map((r) => <li><span>{r.output}</span><span class="muted">{r.band} · {r.tone} Hz</span></li>)}
+        </ul>
+        <span class="more">Repeaters & nets →</span>
+      </a>
+      <a class="card" href="/licensing/">
+        <div class="icon-badge"><Icon name="license" /></div>
+        <h3>Get licensed</h3>
+        <p>License exams the first Monday of every month at 6 PM. Walk-ins welcome, $15.</p>
+        <p class="muted">New to radio? Our members will help you study.</p>
+        <span class="more">Exam details →</span>
+      </a>
+      <a class="card" href="/join/">
+        <div class="icon-badge"><Icon name="people" /></div>
+        <h3>Become a member</h3>
+        <p>Members get the shack, the workshop and the gear, around the clock.</p>
+        <p class="muted">Come to four meetings, then join.</p>
+        <span class="more">How to join →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2>A clubhouse of our own since 1950</h2>
+        <p>SREL was founded in 1932, when most radios were built by hand from surplus parts. That's
+          the “Experimental” in our name. We were among the first clubs of our kind in northern Ohio, and
+          we're still one of the few that own their meeting place.</p>
+        <p>Inside: a meeting room with a kitchen, a workshop with an electronics bench and test gear, and an
+          operating room with HF, packet and computers.</p>
+        <div class="stats">
+          <div><b>{club.founded}</b><span>founded</span></div>
+          <div><b>3</b><span>repeaters</span></div>
+          <div><b>24/7</b><span>member access</span></div>
+        </div>
+        <p style="margin-top:1.6rem"><a href="/about/">More about the club →</a></p>
+      </div>
+      <div class="photos">
+        <Image src={opsRoom} alt="The operating room: HF radios on a long desk under a world map" widths={[400, 700]} sizes="(max-width: 860px) 50vw, 25vw" />
+        <Image src={meetingRoom} alt="The meeting room, with tables and chairs on a red carpet" widths={[400, 700]} sizes="(max-width: 860px) 50vw, 25vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt community">
+    <div class="wrap">
+      <p class="eyebrow">Between meetings</p>
+      <h2>Talk with us online</h2>
+      <p class="muted">Questions about the club, licensing or a project? Ask on Discord or in our Facebook group.</p>
+      <div class="actions">
+        {social.map((s, i) => <a class:list={['btn', { ghost: i > 0 }]} href={s.url}><Icon name={s.icon} /> {s.name}</a>)}
+      </div>
+    </div>
+  </section>
+</Base>

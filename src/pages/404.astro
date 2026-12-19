@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+  <script is:inline>
+    // UV Studio+ moved: /uvstudio/<anything> goes to the same place on its new site, keeping ?query and #hash
+    // (its front page opens on the Live Viewer, #live).
+    (function () {
+      var NEW = 'https://ko4cgq.github.io/uvstudio-plus';
+      var p = location.pathname;
+      if (p === '/uvstudio' || p === '/uvstudio/') location.replace(NEW + '/' + location.search + (location.hash || '#live'));
+      else if (p.indexOf('/uvstudio/') === 0) location.replace(NEW + p.slice('/uvstudio'.length) + location.search + location.hash);
+    })();
+  </script>
+  <header class="page-head"><div class="wrap">
+    <p class="eyebrow">404</p>
+    <h1>That page isn't here</h1>
+    <p>It may have moved when we rebuilt the site. Try the <a href="/">home page</a> or the menu above.</p>
+  </div></header>
+  <div class="wrap prose"><p>Looking for UV Studio+? It's now at <a href="https://ko4cgq.github.io/uvstudio-plus/">ko4cgq.github.io/uvstudio-plus</a>.</p></div>
+</Base>

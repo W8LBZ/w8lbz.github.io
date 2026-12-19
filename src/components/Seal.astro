@@ -1,0 +1,15 @@
+---
+// The club seal, traced from the club's original logo (public/seal.svg). It's drawn as a CSS mask so the
+// lines take currentColor and the disc behind them --seal-fill, in any theme; one cached file serves every use.
+interface Props { size?: number; class?: string }
+const { size = 64, class: cls } = Astro.props;
+---
+<span class:list={['seal-mark', cls]} style={`width:${size}px;height:${Math.round((size * 1032) / 1068)}px`}
+  role="img" aria-label="Sandusky Radio Experimental League, W8LBZ"></span>
+
+<style>
+  .seal-mark { display: inline-block; flex: none; position: relative; border-radius: 50%;
+    background: var(--seal-fill, var(--surface, #fff)); }
+  .seal-mark::after { content: ""; position: absolute; inset: 0; background: currentColor;
+    -webkit-mask: url(/seal.svg) center / contain no-repeat; mask: url(/seal.svg) center / contain no-repeat; }
+</style>

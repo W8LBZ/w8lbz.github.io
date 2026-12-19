@@ -1,0 +1,58 @@
+---
+// shortcut: a static list of regular activities. Upcoming one-off events will come from the
+// minutes app's /calendar/public.ics at build time (jflattery/project-notes#421); until then, link to it.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { club, weekly, monthly } from '../data/club';
+import fox from '../assets/photos/fox-hunt.jpg';
+---
+<Base title="Events" description="W8LBZ's regular activities: weekly meetings and nets, monthly license exams and fox hunts.">
+  <header class="page-head"><div class="wrap">
+    <p class="eyebrow">What's on</p>
+    <h1>Events</h1>
+    <p>Our regular activities are below. For special events, Field Day and community events, see the club calendar.</p>
+  </div></header>
+
+  <div class="wrap prose wide">
+    <p><a class="btn" href={club.calendarUrl}><Icon name="calendar" /> Open the club calendar</a></p>
+
+    <h2>Every month</h2>
+    <div class="grid">
+      {monthly.map((m) => (
+        <a class="card" href={m.href}>
+          <p class="eyebrow">{m.when}</p>
+          <h3>{m.title}</h3>
+          <p>{m.where}</p>
+          <p class="muted">{m.note}</p>
+        </a>
+      ))}
+    </div>
+
+    <h2>Every week</h2>
+    <div class="grid">
+      {weekly.map((w) => (
+        <div class="card">
+          <p class="eyebrow">{w.day} · {w.when}</p>
+          <h3>{w.title}</h3>
+          <p>{w.where}</p>
+          <p class="muted">{w.note}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="split" style="margin-top:3rem">
+      <div>
+        <h2 id="fox-hunt" style="margin-top:0">Fox hunts</h2>
+        <p><b>Second Sunday of every month, 1:00 PM</b>, from the clubhouse, on <span class="mono">146.565 MHz</span>.</p>
+        <p>Fox hunting is radio direction-finding: someone hides a low-power transmitter (the “fox”), and
+          everyone else tracks it down with directional antennas, receivers, maps and compasses. First to find
+          the fox wins. Food and refreshments afterwards.</p>
+        <p>No need to register. Just show up to hunt or to watch.</p>
+        <p class="muted">November 2, 2025: Jim, KQ8E, was the fox, hidden at Perkins Cemetery south of Route 2 off
+          Milan Road. Alex, KB8JD, found him.</p>
+      </div>
+      <Image src={fox} alt="Fox hunters gathered in the clubhouse lot before the November 2025 hunt" widths={[500, 900]} sizes="(max-width: 860px) 100vw, 40vw" />
+    </div>
+  </div>
+</Base>
