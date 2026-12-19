@@ -94,9 +94,10 @@ img { max-width: 100%; height: auto; display: block; }
   .menu summary { list-style: none; cursor: pointer; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; border-radius: .7rem; }
   .menu summary:hover { background: var(--nav-hover); }
   .menu summary::-webkit-details-marker { display: none; }
-  .menu summary svg { width: 1.7rem; height: 1.7rem; }
+  .menu summary span { display: grid; }
+  .menu summary svg { display: block; width: 1.7rem; height: 1.7rem; }
   .menu .close, .menu[open] .open { display: none; }
-  .menu[open] .close { display: block; }
+  .menu[open] .close { display: grid; }
   .menu[open] + .nav { display: flex; }
   .nav { display: none; flex-direction: column; align-items: stretch; width: 100%; gap: .25rem;
     margin-top: .8rem; padding: 1rem 0 .6rem; border-top: 1px solid var(--nav-hover); }
